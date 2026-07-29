@@ -44,11 +44,6 @@ CREATE TABLE root_causes (
     root_cause_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE detected_by (
-    detected_by_id INT PRIMARY KEY AUTO_INCREMENT,
-    detected_by_name VARCHAR(100) NOT NULL UNIQUE
-);
-
 CREATE TABLE risk_levels (
     risk_level_id INT PRIMARY KEY AUTO_INCREMENT,
     risk_level_name VARCHAR(100) NOT NULL UNIQUE
@@ -59,19 +54,24 @@ CREATE TABLE severities (
     severity_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE department_owners (
-    department_owner_id INT PRIMARY KEY AUTO_INCREMENT,
-    department_owner_name VARCHAR(100) NOT NULL UNIQUE
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY AUTO_INCREMENT,
+    department_name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE resolution_owners (
     resolution_owner_id INT PRIMARY KEY AUTO_INCREMENT,
-    resolution_owner_name VARCHAR(100) NOT NULL UNIQUE
+    resolution_owner_name VARCHAR(100) NOT NULL,
+    department_id INT NOT NULL,
+
+     FOREIGN KEY (department_id)
+        REFERENCES departments(department_id)
 );
 
 CREATE TABLE privacy_incidents (
-    -- Foreign Keys
     incident_id INT PRIMARY KEY AUTO_INCREMENT,
+
+    -- Foreign Keys
     country_id INT NOT NULL,
     incident_type_id INT NOT NULL,
     business_unit_id INT NOT NULL,
@@ -81,9 +81,8 @@ CREATE TABLE privacy_incidents (
     control_effectiveness_id INT,
     process_criticality_id INT NOT NULL,
     root_cause_id INT,
-    detected_by_id INT NOT NULL,
     severity_id INT,
-    department_owner_id INT,
+    department_id INT NOT NULL,
     resolution_owner_id INT,
     risk_level_id INT,
     
@@ -126,17 +125,14 @@ CREATE TABLE privacy_incidents (
     FOREIGN KEY (root_cause_id)
         REFERENCES root_causes(root_cause_id),
 
-    FOREIGN KEY (detected_by_id)
-        REFERENCES detected_by(detected_by_id),
-
     FOREIGN KEY (risk_level_id)
         REFERENCES risk_levels(risk_level_id),
 
     FOREIGN KEY (severity_id)
         REFERENCES severities(severity_id),
 
-    FOREIGN KEY (department_owner_id)
-        REFERENCES department_owners(department_owner_id),
+    FOREIGN KEY (department_id)
+        REFERENCES departments(department_id),
 
     FOREIGN KEY (resolution_owner_id)
         REFERENCES resolution_owners(resolution_owner_id)
