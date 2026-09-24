@@ -20,12 +20,7 @@ erDiagram
         int business_unit_id PK
         string business_unit_name
     }
-
-    RISK_CATEGORIES {
-        int risk_category_id PK
-        string risk_category_name
-    }
-
+    
     INCIDENT_STATUSES {
         int incident_status_id PK
         string incident_status_name
@@ -82,7 +77,6 @@ erDiagram
         int country_id FK
         int incident_type_id FK
         int business_unit_id FK
-        int risk_category_id FK
         int incident_status_id FK
         int incident_source_id FK
         int control_effectiveness_id FK

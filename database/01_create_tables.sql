@@ -1,81 +1,75 @@
-CREATE TABLE countries (
-    country_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS countries (
+    country_id INTEGER PRIMARY KEY AUTOINCREMENT,
     country_name VARCHAR(100) NOT NULL UNIQUE,
     region VARCHAR(100) NOT NULL
 );
 
-CREATE TABLE incident_types (
-    incident_type_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS incident_types (
+    incident_type_id INTEGER PRIMARY KEY AUTOINCREMENT,
     incident_type_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE business_units (
-    business_unit_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS business_units (
+    business_unit_id INTEGER PRIMARY KEY AUTOINCREMENT,
     business_unit_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE risk_categories (
-    risk_category_id INT PRIMARY KEY AUTO_INCREMENT,
-    risk_category_name VARCHAR(100) NOT NULL UNIQUE
-);
-
-CREATE TABLE incident_statuses (
-    incident_status_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS incident_statuses (
+    incident_status_id INTEGER PRIMARY KEY AUTOINCREMENT,
     incident_status_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE incident_sources (
-    incident_source_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS incident_sources (
+    incident_source_id INTEGER PRIMARY KEY AUTOINCREMENT,
     incident_source_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE control_effectiveness (
-    control_effectiveness_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS control_effectiveness (
+    control_effectiveness_id INTEGER PRIMARY KEY AUTOINCREMENT,
     control_effectiveness_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE process_criticality (
-    process_criticality_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS process_criticality (
+    process_criticality_id INTEGER PRIMARY KEY AUTOINCREMENT,
     process_criticality_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE root_causes (
-    root_cause_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS root_causes (
+    root_cause_id INTEGER PRIMARY KEY AUTOINCREMENT,
     root_cause_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE risk_levels (
-    risk_level_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS risk_levels (
+    risk_level_id INTEGER PRIMARY KEY AUTOINCREMENT,
     risk_level_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE severities (
-    severity_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS severities (
+    severity_id INTEGER PRIMARY KEY AUTOINCREMENT,
     severity_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE departments (
-    department_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS departments (
+    department_id INTEGER PRIMARY KEY AUTOINCREMENT,
     department_name VARCHAR(100) NOT NULL UNIQUE
 );
 
-CREATE TABLE resolution_owners (
-    resolution_owner_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS resolution_owners (
+    resolution_owner_id INTEGER PRIMARY KEY AUTOINCREMENT,
     resolution_owner_name VARCHAR(100) NOT NULL,
-    department_id INT NOT NULL,
+    department_id INTEGER NOT NULL,
 
      FOREIGN KEY (department_id)
         REFERENCES departments(department_id)
 );
 
-CREATE TABLE privacy_incidents (
-    incident_id INT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS privacy_incidents (
+    incident_id INTEGER PRIMARY KEY AUTOINCREMENT,
 
     -- Foreign Keys
     country_id INT NOT NULL,
     incident_type_id INT NOT NULL,
     business_unit_id INT NOT NULL,
-    risk_category_id INT NOT NULL,
     incident_status_id INT NOT NULL,
     incident_source_id INT NOT NULL,
     control_effectiveness_id INT,
@@ -97,6 +91,7 @@ CREATE TABLE privacy_incidents (
     records_affected INT,
     regulator_notification_required BOOLEAN,
     sla_breach BOOLEAN,
+    resolution_days INT,
 
     FOREIGN KEY (country_id)
         REFERENCES countries(country_id),
@@ -106,9 +101,6 @@ CREATE TABLE privacy_incidents (
 
     FOREIGN KEY (business_unit_id)
         REFERENCES business_units(business_unit_id),
-
-    FOREIGN KEY (risk_category_id)
-        REFERENCES risk_categories(risk_category_id),
 
     FOREIGN KEY (incident_status_id)
         REFERENCES incident_statuses(incident_status_id),

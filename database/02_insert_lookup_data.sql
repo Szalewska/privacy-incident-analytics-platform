@@ -26,19 +26,6 @@ VALUES
     (4, 'Technology'),
     (5, 'Risk Management');
 
--- Risk Categories
-
-INSERT INTO risk_categories (
-    risk_category_id,
-    risk_category_name
-)
-VALUES
-    (1, 'Data Privacy'),
-    (2, 'Cybersecurity'),
-    (3, 'Regulatory Compliance'),
-    (4, 'Operational Risk'),
-    (5, 'Third-Party Risk');
-
 -- Incident Types
 
 INSERT INTO incident_types (

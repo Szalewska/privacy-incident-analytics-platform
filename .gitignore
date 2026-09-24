@@ -216,3 +216,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific local files
+
+# Local SQLite database
+database/*.db
+
+# SQLTools scratch/session files
+*.session.sql
+
+# Temporary test scripts
+database/python test.py
+
+# VS Code local settings
+.vscode/
